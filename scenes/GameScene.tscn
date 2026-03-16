@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/GameScene.gd" id="1_3f0b0"]
+[ext_resource type="Script" path="res://scripts/ui/UrbanBackground.gd" id="2_b8kop"]
+[ext_resource type="Script" path="res://scripts/gameplay/PlayerController.gd" id="3_h5orr"]
+[ext_resource type="Script" path="res://scripts/gameplay/RopeController.gd" id="4_d7qo3"]
+[ext_resource type="Script" path="res://scripts/gameplay/HookSpawner.gd" id="5_ftm1v"]
+[ext_resource type="Script" path="res://scripts/gameplay/CameraFollow.gd" id="6_7stq0"]
+[ext_resource type="Script" path="res://scripts/gameplay/ScoreSystem.gd" id="7_wck5x"]
+[ext_resource type="Script" path="res://scripts/ui/UIManager.gd" id="8_688l6"]
+[ext_resource type="Script" path="res://scripts/gameplay/IntroPlatform.gd" id="9_i1a6l"]
+
+[node name="GameScene" type="Node2D"]
+script = ExtResource("1_3f0b0")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="CityBackdrop" type="TextureRect" parent="BackgroundLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 6
+expand_mode = 1
+
+[node name="UrbanBackground" type="Control" parent="BackgroundLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_b8kop")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="IntroPlatform" type="Node2D" parent="World"]
+script = ExtResource("9_i1a6l")
+
+[node name="HookContainer" type="Node2D" parent="World"]
+
+[node name="Player" type="CharacterBody2D" parent="World"]
+position = Vector2(120, 710)
+script = ExtResource("3_h5orr")
+
+[node name="RopeController" type="Node2D" parent="World/Player"]
+script = ExtResource("4_d7qo3")
+
+[node name="HookSpawner" type="Node" parent="World"]
+script = ExtResource("5_ftm1v")
+player_path = NodePath("../Player")
+hook_container_path = NodePath("../HookContainer")
+
+[node name="Camera2D" type="Camera2D" parent="World"]
+position = Vector2(330, 620)
+script = ExtResource("6_7stq0")
+target_path = NodePath("../Player")
+
+[node name="ScoreSystem" type="Node" parent="."]
+script = ExtResource("7_wck5x")
+
+[node name="UIManager" type="CanvasLayer" parent="."]
+script = ExtResource("8_688l6")

@@ -1,0 +1,26 @@
+; Engine configuration file.
+; It is best edited using the editor and not directly.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+config/name="Rope Runner Swing"
+run/main_scene="res://scenes/MainMenuScene.tscn"
+boot_splash/show_image=false
+
+[autoload]
+GameManager="*res://scripts/autoload/GameManager.gd"
+
+[display]
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="mobile"
